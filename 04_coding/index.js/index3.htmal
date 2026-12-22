@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Step 3: DOM & Events</title>
+</head>
+<body>
+    <h2>Step 3: Events & Dynamic Element Creation</h2>
+    
+    <form id="todoForm">
+        <input type="text" id="taskInput" placeholder="Enter task..." required>
+        <button type="submit">Add Task</button>
+    </form>
+
+    <ul id="taskList"></ul>
+
+    <script>
+        // Caching DOM nodes
+        const form = document.getElementById('todoForm');
+        const input = document.getElementById('taskInput');
+        const list = document.getElementById('taskList');
+
+        // Listening to Form Submit Event
+        form.addEventListener('submit', (event) => {
+            event.preventDefault(); // Stop page from refreshing on submit
+
+            const taskText = input.value.trim();
+            if (!taskText) return;
+
+            // 1. Create a new <li> element in memory
+            const li = document.createElement('li');
+            li.textContent = taskText;
+
+            // 2. Add an event listener to delete item when clicked
+            li.addEventListener('click', () => {
+                li.remove(); // Removes element from DOM
+            });
+
+            // 3. Append the new element into the DOM tree
+            list.appendChild(li);
+
+            // Reset input field
+            input.value = '';
+        });
+    </script>
+</body>
+</html>

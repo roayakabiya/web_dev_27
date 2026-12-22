@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Step 2: CSS & Styling</title>
+    <style>
+        .box {
+            width: 150px;
+            height: 150px;
+            background-color: #cbd5e1;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #1e293b;
+        }
+        /* Predefined class to toggle via JS */
+        .highlight {
+            background-color: #2563eb !important;
+            color: white !important;
+            border-radius: 50%;
+        }
+    </style>
+</head>
+<body>
+    <h2>Step 2: Dynamic Styling</h2>
+    <button onclick="makeRed()">Change to Red (Inline Style)</button>
+    <button onclick="toggleClass()">Toggle Shape & Color (Class)</button>
+
+    <div id="demoBox" class="box">Box</div>
+
+    <script>
+        const box = document.getElementById('demoBox');
+
+        // Approach A: Directly modifying inline CSS property
+        function makeRed() {
+            box.style.backgroundColor = '#ef4444';
+            box.style.color = 'white';
+            box.textContent = 'Red!';
+        }
+
+        // Approach B: Toggling pre-written CSS classes (Best Practice)
+        function toggleClass() {
+            box.classList.toggle('highlight');
+            if (box.classList.contains('highlight')) {
+                box.textContent = 'Circle!';
+            } else {
+                box.textContent = 'Box';
+            }
+        }
+    </script>
+</body>
+</html>
